@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OemFAM Tools" />
+  <title>OemFAM Tools — Warehouse &amp; Team Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 22h10v10H20zM34 22h10v10H34zM20 36h10v10H20zM34 36h10v10H34z' fill='white' opacity='0.95'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          keyframes: {
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.92) translateY(14px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' }
+            },
+            sheetUp: {
+              '0%': { opacity: '0', transform: 'translateY(100%)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            }
+          },
+          animation: {
+            popIn: 'popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            sheetUp: 'sheetUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            fadeIn: 'fadeIn 0.2s ease-out forwards'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .glass-card {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .tool-card {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .tool-card:active { transform: scale(0.97); }
+    @media (hover: hover) {
+      .tool-card:hover { transform: translateY(-3px); }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 selection:bg-blue-500/20">
+
+  <!-- Subtle Background Glow -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-28 -left-24 h-80 w-80 rounded-full bg-blue-500/15 blur-3xl dark:bg-blue-600/15"></div>
+    <div class="absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-indigo-500/15 blur-3xl dark:bg-indigo-600/15"></div>
+    <div class="absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl dark:bg-emerald-500/10"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="mx-auto max-w-4xl px-4 pb-24 pt-5 sm:px-6 sm:pt-8">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25">
+          <i data-lucide="layout-grid" class="h-5 w-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-extrabold tracking-tight sm:text-xl">OemFAM Tools</h1>
+            <span id="toolCountBadge" class="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">3 Apps</span>
+          </div>
+          <p id="greetingText" class="text-xs text-slate-500 dark:text-slate-400">Semua web app dalam satu tempat</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtn" type="button" aria-label="Ganti tema" title="Ganti Tema Terang/Gelap"
+          class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white/80 text-slate-600 shadow-sm hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800 transition">
+          <i data-lucide="moon" id="themeIconMoon" class="h-4 w-4"></i>
+          <i data-lucide="sun" id="themeIconSun" class="hidden h-4 w-4"></i>
+        </button>
+        <button id="openBackupBtn" type="button" title="Backup / Export Daftar Link"
+          class="flex h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white/80 px-3 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:bg-slate-800 transition">
+          <i data-lucide="code-2" class="h-4 w-4 text-slate-500 dark:text-slate-400"></i>
+          <span class="hidden sm:inline">Config</span>
+        </button>
+        <button id="openAddModalBtn" type="button"
+          class="flex h-10 items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 text-xs font-semibold text-white shadow-md shadow-blue-600/25 hover:bg-blue-700 active:scale-95 transition">
+          <i data-lucide="plus" class="h-4 w-4"></i>
+          <span>Tambah</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search & Filter Bar -->
+    <section class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="relative flex-1">
+        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <input id="searchInput" type="search" placeholder="Cari tool atau link..."
+          class="w-full rounded-2xl border border-slate-200 bg-white/90 py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-100 dark:placeholder-slate-500 transition" />
+      </div>
+
+      <div id="categoryFilters" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Pinned / Quick Launch Strip -->
+    <section id="pinnedSection" class="mt-5 hidden">
+      <div class="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+        <i data-lucide="pin" class="h-3.5 w-3.5 text-amber-500"></i>
+        <span>Sering Dipakai</span>
+      </div>
+      <div id="pinnedGrid" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+    </section>
+
+    <!-- Main Tools Grid -->
+    <section class="mt-5">
+      <div id="toolsGrid" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Cards rendered dynamically -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden mt-8 flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white/50 p-10 text-center dark:border-slate-800 dark:bg-slate-900/40">
+        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800">
+          <i data-lucide="search-x" class="h-6 w-6"></i>
+        </div>
+        <p class="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">Tool tidak ditemukan</p>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Coba kata kunci lain atau tambahkan link baru.</p>
+        <button id="resetFilterBtn" type="button"
+          class="mt-4 rounded-xl bg-slate-200/80 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-300/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition">
+          Reset Pencarian
+        </button>
+      </div>
+    </section>
+
+    <!-- Tip Footer -->
+    <footer class="mt-8 rounded-2xl border border-slate-200/80 bg-white/60 p-3.5 text-center text-xs text-slate-500 dark:border-slate-800/80 dark:bg-slate-900/50 dark:text-slate-400">
+      <span class="font-medium text-slate-700 dark:text-slate-300">Tips HP:</span>
+      Tap ikon <strong>Share / Menu Browser</strong> lalu pilih <strong>"Add to Home Screen"</strong> agar OemFAM Tools tampil seperti aplikasi di HP kamu.
+    </footer>
+  </div>
+
+  <!-- POP-UP 1: TOOL ACTION & PREVIEW MODAL -->
+  <div id="actionModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+    <div id="actionModalCard" class="animate-sheetUp sm:animate-popIn w-full max-w-md overflow-hidden rounded-t-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:rounded-3xl">
+      <div class="flex justify-center pt-3 sm:hidden">
+        <div class="h-1.5 w-10 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div id="modalIconBox" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg">
+              <i id="modalIcon" data-lucide="box" class="h-7 w-7"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span id="modalCategory" class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"></span>
+                <span id="modalLastUsed" class="text-[11px] text-slate-400"></span>
+              </div>
+              <h2 id="modalTitle" class="mt-1 truncate text-lg font-bold text-slate-900 dark:text-white"></h2>
+            </div>
+          </div>
+
+          <button id="closeActionModalBtn" type="button" aria-label="Tutup"
+            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 transition">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <p id="modalDesc" class="mt-3.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+
+        <div class="mt-3.5 flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950/60">
+          <div class="flex min-w-0 items-center gap-2">
+            <i data-lucide="globe" class="h-3.5 w-3.5 shrink-0 text-slate-400"></i>
+            <span id="modalUrlText" class="truncate text-xs font-medium text-slate-600 dark:text-slate-300"></span>
+          </div>
+          <button id="copyUrlBtn" type="button"
+            class="shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition">
+            Salin
+          </button>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <button id="launchPopupBtn" type="button"
+            class="flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 hover:brightness-110 active:scale-95 transition">
+            <i data-lucide="maximize-2" class="h-4 w-4"></i>
+            <span>Buka Pop-up</span>
+          </button>
+          <a id="launchNewTabLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 transition">
+            <i data-lucide="external-link" class="h-4 w-4"></i>
+            <span>Tab Baru</span>
+          </a>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3.5 dark:border-slate-800">
+          <button id="togglePinBtn" type="button"
+            class="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition">
+            <i data-lucide="pin" class="h-3.5 w-3.5"></i>
+            <span id="togglePinLabel">Sematkan</span>
+          </button>
+
+          <div class="flex items-center gap-1">
+            <button id="editToolBtn" type="button"
+              class="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition">
+              <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
+              <span>Edit</span>
+            </button>
+            <button id="deleteToolBtn" type="button"
+              class="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10 transition">
+              <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+              <span>Hapus</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP 2: IN-APP IFRAME VIEWER MODAL -->
+  <div id="viewerModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-950/75 p-0 backdrop-blur-md sm:p-4">
+    <div class="animate-popIn flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl dark:bg-slate-900 sm:mx-auto sm:max-w-5xl sm:rounded-3xl sm:border sm:border-slate-800">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <div id="viewerDot" class="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500"></div>
+          <span id="viewerTitle" class="truncate text-sm font-bold text-slate-800 dark:text-slate-100"></span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="viewerReloadBtn" type="button" title="Muat ulang"
+            class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800 transition">
+            <i data-lucide="rotate-cw" class="h-4 w-4"></i>
+          </button>
+          <a id="viewerExternalLink" href="#" target="_blank" rel="noopener noreferrer" title="Buka di Tab Baru"
+            class="flex h-8 items-center gap-1 rounded-lg bg-slate-200/80 px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-300/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition">
+            <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+            <span class="hidden sm:inline">Tab Baru</span>
+          </a>
+          <button id="closeViewerBtn" type="button" title="Tutup Pop-up"
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-100 text-rose-600 hover:bg-rose-200 dark:bg-rose-500/20 dark:text-rose-400 dark:hover:bg-rose-500/30 transition">
+            <i data-lucide="x" class="h-4 w-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative flex-1 bg-slate-100 dark:bg-slate-950">
+        <div id="viewerLoader" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-50/90 dark:bg-slate-950/90">
+          <div class="h-7 w-7 animate-spin rounded-full border-2 border-blue-600 border-t-transparent"></div>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Memuat aplikasi...</span>
+        </div>
+        <iframe id="viewerIframe" title="App Preview" class="h-full w-full border-0" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP 3: ADD / EDIT TOOL MODAL -->
+  <div id="formModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+    <div class="animate-sheetUp sm:animate-popIn w-full max-w-md overflow-hidden rounded-t-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:rounded-3xl">
+      <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-800">
+        <h3 id="formModalHeading" class="text-base font-bold text-slate-900 dark:text-white">Tambah Link Baru</h3>
+        <button id="closeFormModalBtn" type="button"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 transition">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <form id="toolForm" class="space-y-4 p-5">
+        <input type="hidden" id="editToolId" value="" />
+
+        <div>
+          <label for="inputName" class="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Nama Tool</label>
+          <input id="inputName" type="text" required placeholder="Contoh: Auto SJ Warehouse"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+        </div>
+
+        <div>
+          <label for="inputUrl" class="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Link / URL</label>
+          <input id="inputUrl" type="text" required placeholder="oemfam.github.io/nama-app"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+        </div>
+
+        <div>
+          <label for="inputDesc" class="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Deskripsi Singkat</label>
+          <input id="inputDesc" type="text" placeholder="Keterangan singkat fungsi app ini"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="inputCategory" class="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Kategori</label>
+            <select id="inputCategory"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+              <option value="Warehouse">Warehouse</option>
+              <option value="Keuangan">Keuangan</option>
+              <option value="Tim & Room">Tim &amp; Room</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div>
+            <label for="inputColor" class="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Warna Tema</label>
+            <select id="inputColor"
+              class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+              <option value="emerald">Hijau (Emerald)</option>
+              <option value="blue">Biru (Indigo)</option>
+              <option value="amber">Oranye (Amber)</option>
+              <option value="violet">Ungu (Violet)</option>
+              <option value="rose">Merah (Rose)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="customCategoryWrap" class="hidden">
+          <label for="inputCustomCategory" class="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Nama Kategori Baru</label>
+          <input id="inputCustomCategory" type="text" placeholder="Contoh: Laporan, HR, Operasional"
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />
+        </div>
+
+        <div>
+          <span class="mb-1.5 block text-xs font-semibold text-slate-700 dark:text-slate-300">Pilih Ikon</span>
+          <div id="iconPicker" class="grid grid-cols-6 gap-2"></div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelFormBtn" type="button"
+            class="rounded-xl px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition">
+            Batal
+          </button>
+          <button type="submit"
+            class="rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-blue-600/25 hover:bg-blue-700 active:scale-95 transition">
+            Simpan Tool
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- POP-UP 4: CONFIG / EXPORT MODAL -->
+  <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="animate-popIn w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4 dark:border-slate-800">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Export Daftar Link (GitHub)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Simpan permanen daftar tool ke repo GitHub Pages</p>
+        </div>
+        <button id="closeConfigModalBtn" type="button"
+          class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400 transition">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div class="p-5">
+        <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          Link baru yang kamu tambah lewat tombol <strong>+ Tambah</strong> otomatis tersimpan di HP/browser ini. Kalau mau semua orang di tim ikut melihat link barunya, salin JSON di bawah ini lalu ganti bagian <code class="rounded bg-slate-100 px-1 py-0.5 dark:bg-slate-800">DEFAULT_TOOLS</code> di file <code class="rounded bg-slate-100 px-1 py-0.5 dark:bg-slate-800">index.html</code>.
+        </p>
+        <textarea id="configExportArea" readonly rows="7"
+          class="mt-3 w-full rounded-2xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] text-slate-700 outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300"></textarea>
+        <div class="mt-4 flex items-center justify-between gap-2">
+          <button id="resetDefaultsBtn" type="button"
+            class="rounded-xl px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10 transition">
+            Reset ke Bawaan
+          </button>
+          <button id="copyConfigBtn" type="button"
+            class="flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-600/25 hover:bg-blue-700 transition">
+            <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+            <span>Salin JSON</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-[60] -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-200">
+    <div class="flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl dark:bg-white dark:text-slate-900">
+      <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toastText">Tersimpan</span>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_TOOLS = [
+      {
+        id: 'kas-warehouse-lesso',
+        name: 'Kas Warehouse Lesso',
+        url: 'https://oemfam.github.io/Kas-Warehouse-Lesso',
+        desc: 'Pencatatan kas masuk/keluar, saldo harian, dan laporan operasional Warehouse Lesso.',
+        category: 'Keuangan',
+        color: 'emerald',
+        icon: 'wallet',
+        pinned: true,
+        lastUsed: null
+      },
+      {
+        id: 'oemfam-room',
+        name: 'OemFAM Room',
+        url: 'https://oemfam.github.io/OemFAM-Room',
+        desc: 'Ruang hub, catatan bersama, dan koordinasi cepat tim OemFAM.',
+        category: 'Tim & Room',
+        color: 'blue',
+        icon: 'door-open',
+        pinned: false,
+        lastUsed: null
+      },
+      {
+        id: 'absen-warehouse-lti',
+        name: 'Absen Warehouse LTI',
+        url: 'https://oemfam.github.io/absen-warehouse-LTI',
+        desc: 'Sistem absensi harian, shift, dan rekap kehadiran tim Warehouse LTI.',
+        category: 'Warehouse',
+        color: 'amber',
+        icon: 'clipboard-check',
+        pinned: true,
+        lastUsed: null
+      }
+    ];
+
+    const STORAGE_KEY = 'oemfam_tools_v1';
+    const THEME_KEY = 'oemfam_theme_v1';
+
+    const COLOR_MAP = {
+      emerald: {
+        bg: 'bg-gradient-to-br from-emerald-500 to-teal-600 shadow-emerald-500/25',
+        badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300',
+        ring: 'hover:border-emerald-400/70 dark:hover:border-emerald-500/50',
+        dot: 'bg-emerald-500'
+      },
+      blue: {
+        bg: 'bg-gradient-to-br from-blue-500 to-indigo-600 shadow-blue-500/25',
+        badge: 'bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300',
+        ring: 'hover:border-blue-400/70 dark:hover:border-blue-500/50',
+        dot: 'bg-blue-500'
+      },
+      amber: {
+        bg: 'bg-gradient-to-br from-amber-500 to-orange-600 shadow-amber-500/25',
+        badge: 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300',
+        ring: 'hover:border-amber-400/70 dark:hover:border-amber-500/50',
+        dot: 'bg-amber-500'
+      },
+      violet: {
+        bg: 'bg-gradient-to-br from-violet-500 to-purple-600 shadow-violet-500/25',
+        badge: 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300',
+        ring: 'hover:border-violet-400/70 dark:hover:border-violet-500/50',
+        dot: 'bg-violet-500'
+      },
+      rose: {
+        bg: 'bg-gradient-to-br from-rose-500 to-pink-600 shadow-rose-500/25',
+        badge: 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300',
+        ring: 'hover:border-rose-400/70 dark:hover:border-rose-500/50',
+        dot: 'bg-rose-500'
+      }
+    };
+
+    const ICON_OPTIONS = [
+      'wallet', 'door-open', 'clipboard-check', 'package', 'truck', 'file-spreadsheet',
+      'calculator', 'calendar', 'users', 'bar-chart-3', 'sparkles', 'wrench'
+    ];
+
+    let tools = loadTools();
+    let activeCategory = 'Semua';
+    let searchQuery = '';
+    let selectedToolId = null;
+    let selectedIcon = 'package';
+    let confirmDeleteId = null;
+
+    function loadTools() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_TOOLS));
+    }
+
+    function saveTools() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tools));
+      } catch (e) {}
+    }
+
+    function normalizeUrl(url) {
+      const trimmed = url.trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function shortUrl(url) {
+      return url.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return '';
+      const diff = Math.floor((Date.now() - ts) / 60000);
+      if (diff < 1) return 'Baru saja';
+      if (diff < 60) return diff + 'm lalu';
+      const hrs = Math.floor(diff / 60);
+      if (hrs < 24) return hrs + 'j lalu';
+      return Math.floor(hrs / 24) + 'h lalu';
+    }
+
+    function initTheme() {
+      let dark = false;
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch (e) {}
+      applyTheme(dark);
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('themeIconMoon').classList.toggle('hidden', dark);
+      document.getElementById('themeIconSun').classList.toggle('hidden', !dark);
+      try {
+        localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function updateGreeting() {
+      const hr = new Date().getHours();
+      let greet = 'Selamat Malam';
+      if (hr >= 4 && hr < 11) greet = 'Selamat Pagi';
+      else if (hr >= 11 && hr < 15) greet = 'Selamat Siang';
+      else if (hr >= 15 && hr < 18) greet = 'Selamat Sore';
+      document.getElementById('greetingText').textContent = `${greet} • Semua web app dalam satu tempat`;
+    }
+
+    function renderAll() {
+      renderCategories();
+      renderPinned();
+      renderGrid();
+      document.getElementById('toolCountBadge').textContent = `${tools.length} App${tools.length === 1 ? '' : 's'}`;
+      lucide.createIcons();
+    }
+
+    function renderCategories() {
+      const cats = ['Semua', ...new Set(tools.map(t => t.category))];
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = cats.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" data-cat="${escapeHtml(cat)}"
+          class="cat-btn shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+            active
+              ? 'bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-900'
+              : 'bg-white/80 text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900/80 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800'
+          }">${escapeHtml(cat)}</button>`;
+      }).join('');
+    }
+
+    function renderPinned() {
+      const pinned = tools.filter(t => t.pinned);
+      const section = document.getElementById('pinnedSection');
+      const grid = document.getElementById('pinnedGrid');
+      if (pinned.length === 0 || searchQuery || activeCategory !== 'Semua') {
+        section.classList.add('hidden');
+        return;
+      }
+      section.classList.remove('hidden');
+      grid.innerHTML = pinned.map(t => {
+        const c = COLOR_MAP[t.color] || COLOR_MAP.blue;
+        return `<button type="button" data-open-id="${t.id}"
+          class="flex shrink-0 items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white/90 px-3 py-2 shadow-sm hover:border-blue-400 active:scale-95 dark:border-slate-800 dark:bg-slate-900/90 transition">
+          <span class="flex h-7 w-7 items-center justify-center rounded-xl text-white ${c.bg}">
+            <i data-lucide="${t.icon}" class="h-3.5 w-3.5"></i>
+          </span>
+          <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(t.name)}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderGrid() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = tools.filter(t => {
+        const matchCat = activeCategory === 'Semua' || t.category === activeCategory;
+        const matchQ = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.url.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('toolsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        empty.classList.add('flex');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      empty.classList.remove('flex');
+
+      grid.innerHTML = filtered.map(t => {
+        const c = COLOR_MAP[t.color] || COLOR_MAP.blue;
+        return `
+          <article data-open-id="${t.id}" role="button" tabindex="0"
+            class="tool-card glass-card group relative flex cursor-pointer flex-col justify-between rounded-3xl border border-slate-200/90 bg-white/85 p-5 shadow-sm hover:shadow-xl dark:border-slate-800/90 dark:bg-slate-900/85 ${c.ring}">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-md ${c.bg}">
+                  <i data-lucide="${t.icon}" class="h-6 w-6"></i>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${t.pinned ? '<span title="Disematkan" class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400"><i data-lucide="pin" class="h-3 w-3"></i></span>' : ''}
+                  <span class="rounded-full px-2.5 py-1 text-[11px] font-semibold ${c.badge}">${escapeHtml(t.category)}</span>
+                </div>
+              </div>
+
+              <h3 class="mt-4 text-base font-bold tracking-tight text-slate-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400 transition">
+                ${escapeHtml(t.name)}
+              </h3>
+              <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                ${escapeHtml(t.desc || 'Buka aplikasi web OemFAM')}
+              </p>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800/80">
+              <span class="truncate pr-2 text-[11px] font-medium text-slate-400 dark:text-slate-500">${escapeHtml(shortUrl(t.url))}</span>
+              <span class="flex shrink-0 items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+                <span>Buka</span>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderIconPicker() {
+      const picker = document.getElementById('iconPicker');
+      picker.innerHTML = ICON_OPTIONS.map(ic => {
+        const active = ic === selectedIcon;
+        return `<button type="button" data-pick-icon="${ic}"
+          class="flex h-10 items-center justify-center rounded-xl border transition ${
+            active
+              ? 'border-blue-600 bg-blue-50 text-blue-600 ring-2 ring-blue-500/20 dark:bg-blue-500/20 dark:text-blue-300'
+              : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+          }">
+          <i data-lucide="${ic}" class="h-4 w-4"></i>
+        </button>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openActionModal(id) {
+      const tool = tools.find(t => t.id === id);
+      if (!tool) return;
+      selectedToolId = id;
+      confirmDeleteId = null;
+
+      const c = COLOR_MAP[tool.color] || COLOR_MAP.blue;
+      const iconBox = document.getElementById('modalIconBox');
+      iconBox.className = `flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg ${c.bg}`;
+      document.getElementById('modalIcon').setAttribute('data-lucide', tool.icon);
+
+      const catEl = document.getElementById('modalCategory');
+      catEl.className = `rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${c.badge}`;
+      catEl.textContent = tool.category;
+
+      document.getElementById('modalLastUsed').textContent = tool.lastUsed ? '• ' + formatRelativeTime(tool.lastUsed) : '';
+      document.getElementById('modalTitle').textContent = tool.name;
+      document.getElementById('modalDesc').textContent = tool.desc || 'Klik "Buka Pop-up" untuk preview langsung atau "Tab Baru" untuk membuka penuh.';
+      document.getElementById('modalUrlText').textContent = shortUrl(tool.url);
+      document.getElementById('launchNewTabLink').href = tool.url;
+      document.getElementById('togglePinLabel').textContent = tool.pinned ? 'Lepas Sematan' : 'Sematkan';
+
+      const delBtn = document.getElementById('deleteToolBtn');
+      delBtn.querySelector('span').textContent = 'Hapus';
+
+      const modal = document.getElementById('actionModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeActionModal() {
+      const modal = document.getElementById('actionModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmDeleteId = null;
+    }
+
+    function markUsed(id) {
+      const t = tools.find(item => item.id === id);
+      if (t) {
+        t.lastUsed = Date.now();
+        saveTools();
+      }
+    }
+
+    function openViewerModal(id) {
+      const tool = tools.find(t => t.id === id);
+      if (!tool) return;
+      markUsed(id);
+      closeActionModal();
+
+      const c = COLOR_MAP[tool.color] || COLOR_MAP.blue;
+      document.getElementById('viewerDot').className = `h-2.5 w-2.5 shrink-0 rounded-full ${c.dot}`;
+      document.getElementById('viewerTitle').textContent = tool.name;
+      document.getElementById('viewerExternalLink').href = tool.url;
+
+      const loader = document.getElementById('viewerLoader');
+      loader.classList.remove('hidden');
+
+      const iframe = document.getElementById('viewerIframe');
+      iframe.src = tool.url;
+
+      const modal = document.getElementById('viewerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeViewerModal() {
+      const modal = document.getElementById('viewerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('viewerIframe').src = 'about:blank';
+    }
+
+    function openFormModal(editId = null) {
+      const heading = document.getElementById('formModalHeading');
+      const idInput = document.getElementById('editToolId');
+      const nameInput = document.getElementById('inputName');
+      const urlInput = document.getElementById('inputUrl');
+      const descInput = document.getElementById('inputDesc');
+      const catInput = document.getElementById('inputCategory');
+      const colorInput = document.getElementById('inputColor');
+
+      const customWrap = document.getElementById('customCategoryWrap');
+      const customInput = document.getElementById('inputCustomCategory');
+      const presetCats = ['Warehouse', 'Keuangan', 'Tim & Room'];
+
+      if (editId) {
+        const t = tools.find(x => x.id === editId);
+        if (!t) return;
+        heading.textContent = 'Edit Tool';
+        idInput.value = t.id;
+        nameInput.value = t.name;
+        urlInput.value = t.url;
+        descInput.value = t.desc || '';
+        if (presetCats.includes(t.category)) {
+          catInput.value = t.category;
+          customWrap.classList.add('hidden');
+          customInput.value = '';
+          customInput.required = false;
+        } else {
+          catInput.value = 'Lainnya';
+          customWrap.classList.remove('hidden');
+          customInput.value = t.category === 'Lainnya' ? '' : t.category;
+          customInput.required = true;
+        }
+        colorInput.value = t.color;
+        selectedIcon = t.icon;
+      } else {
+        heading.textContent = 'Tambah Link Baru';
+        idInput.value = '';
+        nameInput.value = '';
+        urlInput.value = '';
+        descInput.value = '';
+        catInput.value = 'Warehouse';
+        customWrap.classList.add('hidden');
+        customInput.value = '';
+        customInput.required = false;
+        colorInput.value = 'blue';
+        selectedIcon = 'package';
+      }
+
+      renderIconPicker();
+      const modal = document.getElementById('formModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      nameInput.focus();
+    }
+
+    function closeFormModal() {
+      const modal = document.getElementById('formModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConfigModal() {
+      const clean = tools.map(({ id, name, url, desc, category, color, icon, pinned }) => ({
+        id, name, url, desc, category, color, icon, pinned
+      }));
+      document.getElementById('configExportArea').value = JSON.stringify(clean, null, 2);
+      const modal = document.getElementById('configModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfigModal() {
+      const modal = document.getElementById('configModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-4');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-4');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(!isDark);
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPinned();
+      renderGrid();
+      lucide.createIcons();
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      searchQuery = '';
+      activeCategory = 'Semua';
+      document.getElementById('searchInput').value = '';
+      renderAll();
+    });
+
+    document.getElementById('categoryFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      activeCategory = btn.getAttribute('data-cat');
+      renderAll();
+    });
+
+    function handleCardOpen(e) {
+      const card = e.target.closest('[data-open-id]');
+      if (!card) return;
+      openActionModal(card.getAttribute('data-open-id'));
+    }
+    document.getElementById('toolsGrid').addEventListener('click', handleCardOpen);
+    document.getElementById('pinnedGrid').addEventListener('click', handleCardOpen);
+    document.getElementById('toolsGrid').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('[data-open-id]');
+        if (card) {
+          e.preventDefault();
+          openActionModal(card.getAttribute('data-open-id'));
+        }
+      }
+    });
+
+    document.getElementById('closeActionModalBtn').addEventListener('click', closeActionModal);
+    document.getElementById('actionModal').addEventListener('click', (e) => {
+      if (e.target.id === 'actionModal') closeActionModal();
+    });
+
+    document.getElementById('copyUrlBtn').addEventListener('click', () => {
+      const tool = tools.find(t => t.id === selectedToolId);
+      if (tool) copyText(tool.url, 'Link berhasil disalin');
+    });
+
+    document.getElementById('launchPopupBtn').addEventListener('click', () => {
+      if (selectedToolId) openViewerModal(selectedToolId);
+    });
+
+    document.getElementById('launchNewTabLink').addEventListener('click', () => {
+      if (selectedToolId) {
+        markUsed(selectedToolId);
+        closeActionModal();
+      }
+    });
+
+    document.getElementById('togglePinBtn').addEventListener('click', () => {
+      const tool = tools.find(t => t.id === selectedToolId);
+      if (!tool) return;
+      tool.pinned = !tool.pinned;
+      saveTools();
+      renderAll();
+      document.getElementById('togglePinLabel').textContent = tool.pinned ? 'Lepas Sematan' : 'Sematkan';
+      showToast(tool.pinned ? 'Disematkan di atas' : 'Sematan dilepas');
+    });
+
+    document.getElementById('editToolBtn').addEventListener('click', () => {
+      const id = selectedToolId;
+      closeActionModal();
+      openFormModal(id);
+    });
+
+    document.getElementById('deleteToolBtn').addEventListener('click', () => {
+      if (!selectedToolId) return;
+      const btnSpan = document.getElementById('deleteToolBtn').querySelector('span');
+      if (confirmDeleteId !== selectedToolId) {
+        confirmDeleteId = selectedToolId;
+        btnSpan.textContent = 'Yakin Hapus?';
+        return;
+      }
+      tools = tools.filter(t => t.id !== selectedToolId);
+      saveTools();
+      closeActionModal();
+      renderAll();
+      showToast('Tool dihapus');
+    });
+
+    document.getElementById('closeViewerBtn').addEventListener('click', closeViewerModal);
+    document.getElementById('viewerReloadBtn').addEventListener('click', () => {
+      const iframe = document.getElementById('viewerIframe');
+      document.getElementById('viewerLoader').classList.remove('hidden');
+      iframe.src = iframe.src;
+    });
+    document.getElementById('viewerIframe').addEventListener('load', () => {
+      document.getElementById('viewerLoader').classList.add('hidden');
+    });
+
+    document.getElementById('openAddModalBtn').addEventListener('click', () => openFormModal(null));
+    document.getElementById('closeFormModalBtn').addEventListener('click', closeFormModal);
+    document.getElementById('cancelFormBtn').addEventListener('click', closeFormModal);
+    document.getElementById('formModal').addEventListener('click', (e) => {
+      if (e.target.id === 'formModal') closeFormModal();
+    });
+
+    document.getElementById('iconPicker').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pick-icon]');
+      if (!btn) return;
+      selectedIcon = btn.getAttribute('data-pick-icon');
+      renderIconPicker();
+    });
+
+    document.getElementById('inputCategory').addEventListener('change', (e) => {
+      const customWrap = document.getElementById('customCategoryWrap');
+      const customInput = document.getElementById('inputCustomCategory');
+      if (e.target.value === 'Lainnya') {
+        customWrap.classList.remove('hidden');
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        customWrap.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      }
+    });
+
+    document.getElementById('toolForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editToolId').value;
+      const name = document.getElementById('inputName').value.trim();
+      const url = normalizeUrl(document.getElementById('inputUrl').value);
+      const desc = document.getElementById('inputDesc').value.trim();
+      const rawCategory = document.getElementById('inputCategory').value;
+      const customCat = document.getElementById('inputCustomCategory').value.trim();
+      const category = rawCategory === 'Lainnya' ? (customCat || 'Lainnya') : rawCategory;
+      const color = document.getElementById('inputColor').value;
+
+      if (!name || !url) return;
+
+      if (editId) {
+        const t = tools.find(x => x.id === editId);
+        if (t) {
+          t.name = name;
+          t.url = url;
+          t.desc = desc;
+          t.category = category;
+          t.color = color;
+          t.icon = selectedIcon;
+        }
+        showToast('Perubahan disimpan');
+      } else {
+        const newId = 'tool-' + Date.now();
+        tools.push({
+          id: newId,
+          name,
+          url,
+          desc,
+          category,
+          color,
+          icon: selectedIcon,
+          pinned: false,
+          lastUsed: null
+        });
+        showToast('Tool baru ditambahkan');
+      }
+
+      saveTools();
+      closeFormModal();
+      renderAll();
+    });
+
+    document.getElementById('openBackupBtn').addEventListener('click', openConfigModal);
+    document.getElementById('closeConfigModalBtn').addEventListener('click', closeConfigModal);
+    document.getElementById('configModal').addEventListener('click', (e) => {
+      if (e.target.id === 'configModal') closeConfigModal();
+    });
+    document.getElementById('copyConfigBtn').addEventListener('click', () => {
+      copyText(document.getElementById('configExportArea').value, 'JSON Config disalin');
+    });
+    document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
+      tools = JSON.parse(JSON.stringify(DEFAULT_TOOLS));
+      saveTools();
+      closeConfigModal();
+      renderAll();
+      showToast('Daftar direset ke bawaan');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeActionModal();
+        closeViewerModal();
+        closeFormModal();
+        closeConfigModal();
+      }
+    });
+
+    initTheme();
+    updateGreeting();
+    renderAll();
+  </script>
+</body>
+</html>
